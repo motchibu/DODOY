@@ -879,13 +879,12 @@
     </div>
   </footer>
 
-  <script>
+ <script>
     (function () {
-      var navLinks  = document.querySelectorAll('.nav-link');
+      var navLinks = document.querySelectorAll('.nav-link');
       var indicator = document.getElementById('navIndicator');
       var navToggle = document.getElementById('navToggle');
-      var navList   = document.getElementById('navLinks');
-      var navWrap   = document.querySelector('.nav-links-wrap');
+      var navList = document.getElementById('navLinks');
 
       function moveIndicator(el) {
         if (!el || !indicator) return;
@@ -899,38 +898,38 @@
         moveIndicator(active);
       }
 
-      // Position the indicator as soon as the layout is ready
+      // Initialize positions
       document.addEventListener('DOMContentLoaded', showActiveIndicator);
-      window.addEventListener('load', showActiveIndicator);
       window.addEventListener('resize', showActiveIndicator);
 
+      // Desktop: Link hover/focus
       navLinks.forEach(function (link) {
         link.addEventListener('mouseenter', function () { moveIndicator(link); });
         link.addEventListener('focus', function () { moveIndicator(link); });
+        
+        // Reset indicator to active link when leaving the navigation area
+        document.querySelector('.navbar').addEventListener('mouseleave', showActiveIndicator);
 
+        // Click: Set active class and close mobile menu
         link.addEventListener('click', function () {
           navLinks.forEach(function (l) { l.classList.remove('active'); });
           link.classList.add('active');
-          moveIndicator(link);
-
-          // Close the mobile menu after a link is chosen
+          
+          // Close mobile menu if open
           navList.classList.remove('open');
           navToggle.classList.remove('active');
           navToggle.setAttribute('aria-expanded', 'false');
         });
       });
 
-      // Snap the indicator back to the active tab once the pointer leaves
-      navWrap.addEventListener('mouseleave', showActiveIndicator);
-
-      // Mobile hamburger toggle
+      // Mobile: Toggle logic
       navToggle.addEventListener('click', function () {
-        var isOpen = navList.classList.toggle('open');
-        navToggle.classList.toggle('active', isOpen);
-        navToggle.setAttribute('aria-expanded', String(isOpen));
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', !expanded);
+        this.classList.toggle('active');
+        navList.classList.toggle('open');
       });
     })();
   </script>
-
 </body>
 </html>
